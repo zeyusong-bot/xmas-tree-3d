@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -275,9 +275,9 @@
     );
     // 开场镜头稍远，随后平滑推进到最佳观赏位（按屏幕宽高比动态适配，竖屏/窄窗也能完整展示树与文字）
     const aspect = window.innerWidth / window.innerHeight;
-    const heroZ = aspect < 1 ? Math.min(54, Math.max(30, 22 / aspect)) : 26.5;
+    const heroZ = aspect < 1 ? Math.min(60, Math.max(34, 24 / aspect)) : 34;
     const INTRO_CAM_POS = new THREE.Vector3(0, 12.5, heroZ + 16);
-    const HERO_CAM_POS = new THREE.Vector3(0, 2.8, heroZ);
+    const HERO_CAM_POS = new THREE.Vector3(0, 3.4, heroZ);
     camera.position.copy(INTRO_CAM_POS);
 
     const renderer = new THREE.WebGLRenderer({
@@ -1308,7 +1308,9 @@
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       const targets = [];
       const step = 3; // 像素采样步长，平衡精细度与性能
-      const scale = 0.0155;
+      // 竖屏/窄屏时收缩文字，避免「Merry Christmas」被左右裁切
+      const narrow = window.innerWidth / window.innerHeight < 1;
+      const scale = narrow ? 0.0110 : 0.0155;
 
       for (let y = 0; y < canvas.height; y += step) {
         for (let x = 0; x < canvas.width; x += step) {
@@ -1318,7 +1320,7 @@
             const py = (canvas.height / 2 - y) * scale;
             // 微倾 24° 立于树正下方雪地前侧，初始视角清晰优雅
             const tilt = 0.42;
-            const worldY = GROUND_Y + 1.05 + py * Math.cos(tilt);
+            const worldY = GROUND_Y + 3.25 + py * Math.cos(tilt);
             const worldZ = 9.2 - py * Math.sin(tilt) + (Math.random() - 0.5) * 0.08;
             targets.push(px, worldY, worldZ);
           }
